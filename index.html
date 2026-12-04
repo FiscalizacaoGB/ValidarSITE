@@ -1107,7 +1107,7 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
 }
 .cadeado .ic { width: 26px; height: 26px; margin: 0; }
 
-#btnEntBuscar, #btnEntrar { display: flex; align-items: center; justify-content: center; font-weight: bold; }
+#btnPaBuscar, #btnEntrar, #btnPaCriar { display: flex; align-items: center; justify-content: center; font-weight: bold; }
 .com-ic input { padding-left: 40px; }
 
 .nome-opcao {
@@ -1211,83 +1211,17 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
 .btn-sec-largo small { display: block; font-weight: normal; font-size: 13px; color: #6b7280; }
 .btn-sec-largo .ic { width: 22px; height: 22px; margin: 0; }
 
-
-/* ================= ABERTURA (igual ao Check-in) ================= */
-.abertura {
-  position: relative;
-  overflow: hidden;
-  color: #fff;
-  background: radial-gradient(120% 140% at 0% 0%, #1B3E73 0%, #0B1B33 55%);
-  animation: abEntra .45s cubic-bezier(.2,.8,.2,1);
-}
-.abertura::after {
-  content: "";
-  position: absolute;
-  right: -60px;
-  top: -60px;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(25,195,230,.35), transparent 65%);
-  pointer-events: none;
-}
-.abertura > * { position: relative; z-index: 1; }
-.ab-linha {
+.area-topo {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #A9B9D3;
+  padding-bottom: 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #e5e7eb;
 }
-.ab-relogio {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 700;
-  color: #CFE0FA;
-  font-variant-numeric: tabular-nums;
-  flex: 0 0 auto;
-}
-.ab-relogio svg { width: 15px; height: 15px; opacity: .8; }
-.ab-titulo {
-  margin: 4px 0 0;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -.5px;
-  line-height: 1.15;
-  color: #fff;
-}
-@keyframes abEntra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-.area-topo {
-  margin: -20px -20px 16px;
-  padding: 16px 20px 22px;
-  border-radius: 12px 12px 22px 22px;
-}
-body.tema-he .area-topo { background: radial-gradient(120% 140% at 0% 0%, #1f7a4a 0%, #0b2e1c 55%); }
-.ab-barra { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
-.ab-barra .avatar {
-  background: linear-gradient(135deg, #00D394, #19C3E6);
-  box-shadow: 0 6px 18px -6px rgba(0,211,148,.7);
-}
-.ab-marca { flex: 1; min-width: 0; line-height: 1.15; }
-.ab-marca b { display: block; font-size: 15px; }
-.ab-marca small { font-size: 12px; color: #A9B9D3; }
-.area-topo .btn-mini { background: rgba(255,255,255,.12); color: #fff; }
-.area-topo .btn-mini:hover { background: rgba(255,255,255,.2); }
-.area-ola { min-width: 0; }
-.area-ola .ab-nome {
-  display: block;
-  margin-top: 4px;
-  font-size: 13px;
-  color: #A9B9D3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-@media (max-width: 480px) { .ab-titulo { font-size: 23px; } }
+.area-ola { flex: 1; min-width: 0; }
+.area-ola small { display: block; color: #6b7280; font-size: 13px; }
+.area-ola strong { color: var(--azul); font-size: 17px; display: block; overflow: hidden; text-overflow: ellipsis; }
 .btn-mini {
   width: auto;
   display: flex;
@@ -1362,6 +1296,63 @@ body.tema-he .area-topo { background: radial-gradient(120% 140% at 0% 0%, #1f7a4
   font-weight: bold;
 }
 
+
+/* ---------- LOGIN POR ID ---------- */
+.abas-ent { display: flex; gap: 6px; background: #eef2f6; border-radius: 14px; padding: 5px; margin: 6px 0 16px; }
+.abas-ent button {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 2px;
+  background: transparent; color: #4b5563; font-weight: bold; font-size: 15px; padding: 10px 8px; border-radius: 10px;
+}
+.abas-ent button .ic { width: 17px; height: 17px; }
+.abas-ent button.ativa { background: #fff; color: var(--azul); box-shadow: 0 2px 8px rgba(13,47,82,.14); }
+.campo-rot { display: block; font-size: 13px; font-weight: bold; color: #374151; margin: 10px 0 6px; }
+#ent-login .com-ic input, #pa-id .com-ic input { font-size: 17px; letter-spacing: .5px; }
+.link-btn.esqueci { display: block; margin: 8px auto 0; width: auto; font-size: 14px; }
+.ent-nome #paIdTxt { font-family: monospace; }
+.senha-sugerida input {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 21px; letter-spacing: 2px; font-weight: bold;
+  color: var(--azul); padding-right: 96px;
+}
+.senha-sugerida .acoes-senha { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: flex; gap: 2px; }
+.senha-sugerida .acoes-senha button { width: 42px; padding: 8px; background: transparent; color: #4b5563; }
+.senha-sugerida .acoes-senha .ic { position: static; transform: none; margin: 0; pointer-events: none; width: 19px; height: 19px; }
+.senha-sugerida .acoes-senha button:hover { background: var(--cinza); }
+.msg.msg-alerta { background: #fff1f2; border: 1px solid #fecdd3; color: #881337; text-align: left; }
+.msg .btn-acesso, .msg .btn-sec-claro { margin-top: 10px; }
+.btn-sec-claro {
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--azul); border: 2px solid #c7d7ea; font-weight: bold; font-size: 15px;
+}
+.area-id { display: block; font-family: monospace; color: #6b7280; font-size: 12px; }
+
+/* menu depois do login: três opções */
+.menu-intro { color: #4b5563; font-size: 14px; margin: 18px 0 2px; }
+.opcao-area {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  background: #fff; color: #111827; border: 1px solid #e5e7eb; border-left: 5px solid var(--c);
+  border-radius: 14px; padding: 16px 14px; margin-top: 12px; box-shadow: 0 2px 10px rgba(15,23,42,.06);
+  transition: transform .15s, box-shadow .15s;
+}
+.opcao-area:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,23,42,.10); background: #fff; }
+.oa-ic { flex: 0 0 48px; height: 48px; border-radius: 13px; background: var(--f); color: var(--c); display: flex; align-items: center; justify-content: center; }
+.oa-ic .ic { width: 25px; height: 25px; margin: 0; }
+.oa-txt { flex: 1; min-width: 0; }
+.oa-txt strong { display: block; font-size: 17px; color: var(--c); }
+.oa-txt small { display: block; color: #6b7280; font-size: 13px; margin-top: 2px; }
+.opcao-area .tipo-seta { color: #9ca3af; }
+.opcao-area .tipo-seta .ic { margin: 0; }
+.oa-rot { --c: #0d2f52; --f: #e8f0f8; }
+.oa-he { --c: #0f5f37; --f: #ecf8f0; }
+.oa-prot { --c: #b26a00; --f: #fdf3e3; }
+.oa-badge { display: inline-block; background: #b26a00; color: #fff; border-radius: 20px; padding: 0 7px; font-size: 11px; font-weight: bold; margin-left: 6px; vertical-align: 2px; }
+.btn-voltar {
+  width: auto; display: inline-flex; align-items: center; gap: 2px; background: transparent; color: var(--azul);
+  padding: 8px 6px 8px 0; font-weight: bold; font-size: 15px; margin-top: 10px;
+}
+.btn-voltar .ic { margin: 0; }
+.btn-voltar:hover { background: transparent; text-decoration: underline; }
+.vista-area .secao-area { margin-top: 8px; }
+
 .esqueleto-area {
   height: 92px;
   border-radius: 12px;
@@ -1376,6 +1367,49 @@ body.tema-he .area-topo { background: radial-gradient(120% 140% at 0% 0%, #1f7a4
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .check-anim circle, .check-anim path { stroke-dashoffset: 0; }
 }
+
+/* ---------- ABERTURA (depois do login / cadastro) ---------- */
+
+#abertura{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;transition:opacity .45s;
+  background:radial-gradient(120% 80% at 50% 62%,#173b63 0%,#0B2545 45%,#050f1f 100%)}
+#abertura.saindo{opacity:0;pointer-events:none}
+.ab-grade{position:absolute;inset:0;opacity:.07;
+  background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:44px 44px;
+  mask-image:radial-gradient(70% 50% at 50% 60%,#000,transparent);-webkit-mask-image:radial-gradient(70% 50% at 50% 60%,#000,transparent)}
+.ab-cena{position:absolute;left:0;right:0;top:50%;height:180px;margin-top:-40px}
+.ab-horizonte{position:absolute;left:0;right:0;top:128px;height:2px;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,transparent,#5fd6d8 20%,#F7C600 50%,#5fd6d8 80%,transparent);
+  box-shadow:0 0 18px rgba(95,214,216,.8);animation:abLinha 1s cubic-bezier(.7,0,.2,1) .15s forwards}
+@keyframes abLinha{to{transform:scaleX(1)}}
+.ab-reflexo{position:absolute;left:10%;right:10%;top:131px;height:40px;opacity:0;
+  background:radial-gradient(50% 100% at 50% 0,rgba(95,214,216,.25),transparent);animation:abAparece .8s ease 1s forwards}
+.ab-onibus{position:absolute;left:50%;top:14px;width:min(330px,84vw);transform:translateX(-50%);animation:abSai .75s cubic-bezier(.65,0,.85,.35) 2.65s forwards}
+.ab-onibus svg{width:100%;display:block;overflow:visible}
+@keyframes abSai{to{transform:translateX(calc(50vw + 60px));opacity:.0}}
+.ab-traco{fill:none;stroke:#e8f6ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:abDesenha 1.3s cubic-bezier(.6,0,.3,1) .5s forwards}
+.ab-traco.t2{stroke:#5fd6d8;animation-delay:.75s}
+.ab-traco.t3{stroke:#F7C600;stroke-width:2.2;animation-delay:1s}
+@keyframes abDesenha{to{stroke-dashoffset:0}}
+.ab-corpo{opacity:0;animation:abAparece .6s ease 1.55s forwards}
+@keyframes abAparece{to{opacity:1}}
+.ab-farol{opacity:0;animation:abAparece .4s ease 1.9s forwards}
+.ab-rastro{position:absolute;right:92%;height:2px;width:0;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(95,214,216,.9));animation:abRastro .8s ease-in 2.55s forwards}
+@keyframes abRastro{20%{opacity:1}to{width:220px;opacity:0}}
+.ab-final{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  clip-path:inset(50% 0 50% 0);animation:abAbre .7s cubic-bezier(.8,0,.2,1) 3.15s forwards}
+@keyframes abAbre{to{clip-path:inset(0 0 0 0)}}
+.ab-final img{width:min(250px,66vw);opacity:0;filter:blur(8px);transform:scale(.96);animation:abLogo .8s ease-out 3.65s forwards}
+@keyframes abLogo{to{opacity:1;filter:blur(0);transform:none}}
+.ab-sub{margin-top:26px;display:flex;align-items:center;gap:12px;opacity:0;animation:abAparece .6s ease 4.15s forwards}
+.ab-sub i{display:block;width:28px;height:2px;background:#F7C600}
+.ab-sub span{font-size:13px;letter-spacing:1px;color:#0B2545;font-weight:600}
+.ab-nome{margin-top:12px;font-size:15px;color:#5b6676;opacity:0;animation:abAparece .6s ease 4.35s forwards}
+.ab-nome b{color:#0B2545;font-weight:600}
+.ab-pular{position:absolute;right:16px;bottom:22px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){#abertura *{animation-duration:.01s!important;animation-delay:0s!important}}
+#abertura,#abertura *{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 </style>
 </head>
 
@@ -1401,48 +1435,60 @@ body.tema-he .area-topo { background: radial-gradient(120% 140% at 0% 0%, #1f7a4
 
 <div class="container">
 
-  <!-- ENTRAR (login / primeiro acesso) -->
+  <!-- ENTRAR (login por ID) / PRIMEIRO ACESSO -->
   <div id="tela-entrar" class="hidden">
     <div class="entrar-topo">
       <span class="cadeado"><i data-ic="lock"></i></span>
       <div><h2 data-t="entrarTitulo"></h2><p data-t="entrarSub"></p></div>
     </div>
 
-    <!-- 1. procurar o nome -->
-    <div id="ent-busca">
-      <p class="intro" data-t="entBuscaIntro"></p>
-      <div class="com-ic"><i data-ic="user"></i><input type="text" id="entTermo" autocomplete="name" maxlength="120"></div>
-      <button id="btnEntBuscar" onclick="buscarNomes()"><i data-ic="search"></i><span data-t="continuar"></span></button>
-      <div id="entLista"></div>
+    <div class="abas-ent" role="tablist">
+      <button type="button" role="tab" id="abaEntEntrar" onclick="modoEntrar('entrar', true)"><i data-ic="login"></i><span data-t="abaEntrar"></span></button>
+      <button type="button" role="tab" id="abaEntPrimeiro" onclick="modoEntrar('primeiro', true)"><i data-ic="key"></i><span data-t="abaPrimeiro"></span></button>
     </div>
 
-    <!-- 2. senha (nome já cadastrado) ou criar senha (primeiro acesso) -->
-    <div id="ent-senha" class="hidden">
-      <div class="ent-nome">
-        <span class="avatar" id="entAvatar"></span>
-        <div><small data-t="entVoceE"></small><strong id="entNome"></strong></div>
-        <button class="link-btn" onclick="trocarNome()" data-t="entTrocar"></button>
+    <!-- ENTRAR: ID + senha -->
+    <form id="ent-login" onsubmit="entrarComId(event)" novalidate>
+      <label class="campo-rot" for="entId" data-t="lId"></label>
+      <div class="com-ic"><i data-ic="badge"></i><input type="text" id="entId" inputmode="numeric" autocomplete="username" maxlength="12" oninput="soNumeros(this)"></div>
+      <label class="campo-rot" for="entSenha" data-t="lSenha"></label>
+      <div class="com-ic senha-campo"><i data-ic="key"></i><input type="password" id="entSenha" autocomplete="current-password" maxlength="100">
+        <button type="button" class="olho" onclick="verSenha(this, 'entSenha')" aria-label="Mostrar senha"><i data-ic="eye"></i></button></div>
+      <button type="submit" id="btnEntrar"><i data-ic="login"></i><span data-t="entrar"></span></button>
+      <button type="button" class="link-btn esqueci" onclick="ent.msg = ''; ajudaAcesso()" data-t="esqueciSenha"></button>
+    </form>
+
+    <!-- PRIMEIRO ACESSO: ID -> nome -> senha sugerida -->
+    <div id="ent-primeiro" class="hidden">
+      <div id="pa-id">
+        <p class="intro" data-t="paIntro"></p>
+        <div class="com-ic"><i data-ic="badge"></i><input type="text" id="paId" inputmode="numeric" maxlength="12" oninput="soNumeros(this)" onkeydown="if (event.key === 'Enter') consultarId()"></div>
+        <button type="button" id="btnPaBuscar" onclick="consultarId()"><i data-ic="search"></i><span data-t="continuar"></span></button>
       </div>
 
-      <div id="entAvisoCad" class="aviso-cad">
-        <strong><i data-ic="lock"></i><span data-t="jaCadastradoTit"></span></strong>
-        <p data-t="jaCadastradoTxt"></p>
-        <button class="btn-acesso" onclick="ajudaAcesso()"><i data-ic="msg"></i><span data-t="abrirAtAcesso"></span></button>
+      <div id="pa-senha" class="hidden">
+        <div class="ent-nome">
+          <span class="avatar" id="paAvatar"></span>
+          <div><small data-t="paVoceE"></small><strong id="paNome"></strong><small id="paIdTxt"></small></div>
+          <button type="button" class="link-btn" onclick="paVoltar()" data-t="entTrocar"></button>
+        </div>
+        <div class="aviso-novo">
+          <strong><i data-ic="key"></i><span data-t="paSenhaTit"></span></strong>
+          <p data-t="paSenhaTxt"></p>
+        </div>
+        <form onsubmit="criarAcesso(event)" novalidate>
+          <input type="text" id="paUsuario" autocomplete="username" class="isca" tabindex="-1" aria-hidden="true">
+          <div class="com-ic senha-sugerida"><i data-ic="key"></i><input type="text" id="paSenha" autocomplete="new-password" maxlength="100" spellcheck="false" autocapitalize="off">
+            <span class="acoes-senha">
+              <button type="button" onclick="novaSugestao()" id="btnGerar"><i data-ic="refresh"></i><span class="sr" data-t="gerarOutra"></span></button>
+              <button type="button" onclick="copiarSenha()" id="btnCopiarSenha"><i data-ic="copy"></i><span class="sr" data-t="copiar"></span></button>
+            </span></div>
+          <button type="submit" id="btnPaCriar"><i data-ic="check"></i><span data-t="criarAcesso"></span></button>
+        </form>
       </div>
-      <div id="entAvisoNovo" class="aviso-novo">
-        <strong><i data-ic="key"></i><span data-t="primeiroTit"></span></strong>
-        <p data-t="primeiroTxt"></p>
-      </div>
-
-      <form onsubmit="enviarSenha(event)" novalidate>
-        <input type="text" id="entUsuario" autocomplete="username" class="isca" tabindex="-1" aria-hidden="true">
-        <div class="com-ic senha-campo"><i data-ic="key"></i><input type="password" id="entSenha" maxlength="100">
-          <button type="button" class="olho" onclick="verSenha(this)" aria-label="Mostrar senha"><i data-ic="eye"></i></button></div>
-        <div class="com-ic" id="entSenha2Box"><i data-ic="key"></i><input type="password" id="entSenha2" maxlength="100" autocomplete="new-password"></div>
-        <button type="submit" id="btnEntrar"><i data-ic="login"></i><span id="btnEntrarTxt"></span></button>
-      </form>
-      <div id="entMsg"></div>
     </div>
+
+    <div id="entMsg"></div>
 
     <div class="ou"><span data-t="ouSemLogin"></span></div>
     <button class="btn-sec-largo" onclick="irPara('atendimento')"><i data-ic="msg"></i>
@@ -1451,19 +1497,12 @@ body.tema-he .area-topo { background: radial-gradient(120% 140% at 0% 0%, #1f7a4
 
   <!-- ÁREA DO PASSAGEIRO (depois do login): só os dados do próprio nome -->
   <div id="tela-area" class="hidden">
-    <div class="area-topo abertura">
-      <div class="ab-barra">
-        <span class="avatar" id="areaAvatar"></span>
-        <span class="ab-marca"><b>Transporte BYD</b><small>Grupo Brasileiro</small></span>
-        <button class="btn-mini" onclick="carregarArea(true)" id="btnAreaAtualizar"><i data-ic="refresh"></i><span class="sr" data-t="atualizar"></span></button>
-        <button class="btn-mini" onclick="abrirTrocaSenha()"><i data-ic="key"></i><span class="sr" data-t="trocarSenha"></span></button>
-        <button class="btn-mini" onclick="sair()"><i data-ic="logout"></i><span data-t="sair"></span></button>
-      </div>
-      <div class="area-ola">
-        <div class="ab-linha"><span id="abData"></span><span class="ab-relogio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="abHora">--:--</span></span></div>
-        <h2 class="ab-titulo"><span data-t="ola"></span> <span id="areaPrimeiro"></span></h2>
-        <strong class="ab-nome" id="areaNome"></strong>
-      </div>
+    <div class="area-topo">
+      <span class="avatar" id="areaAvatar"></span>
+      <div class="area-ola"><small data-t="ola"></small><strong id="areaNome"></strong><small id="areaId" class="area-id"></small></div>
+      <button class="btn-mini" onclick="carregarArea(true)" id="btnAreaAtualizar"><i data-ic="refresh"></i><span class="sr" data-t="atualizar"></span></button>
+      <button class="btn-mini" onclick="abrirTrocaSenha()"><i data-ic="key"></i><span class="sr" data-t="trocarSenha"></span></button>
+      <button class="btn-mini" onclick="sair()"><i data-ic="logout"></i><span data-t="sair"></span></button>
     </div>
 
     <form id="areaTrocaSenha" class="troca-senha hidden" onsubmit="salvarSenha(event)" novalidate>
@@ -1603,12 +1642,88 @@ body.tema-he .area-topo { background: radial-gradient(120% 140% at 0% 0%, #1f7a4
 
 <footer>Grupo Brasileiro · Cidade Sol</footer>
 
+<!-- ABERTURA (depois do login / cadastro) -->
+<template id="modeloAbertura">
+<div id="abertura" onclick="fecharAbertura()" role="presentation">
+  <div class="ab-grade"></div>
+  <div class="ab-cena">
+    <div class="ab-reflexo"></div>
+    <div class="ab-horizonte"></div>
+    <div class="ab-onibus">
+      <div class="ab-rastro" style="top:30%"></div><div class="ab-rastro" style="top:52%;animation-delay:2.6s"></div><div class="ab-rastro" style="top:74%;animation-delay:2.65s"></div>
+      <svg viewBox="0 0 330 118">
+        <defs><linearGradient id="abFarol" x1="0" x2="1"><stop offset="0" stop-color="#e8f6ff" stop-opacity=".55"/><stop offset="1" stop-color="#e8f6ff" stop-opacity="0"/></linearGradient></defs>
+        <g class="ab-corpo">
+          <path d="M14 22Q14 10 28 9L262 6Q292 6 306 22L322 54Q326 62 324 76V88Q324 94 316 94H20Q12 94 12 86V30Z" fill="#33415a"/>
+          <path d="M22 18H252L258 52H22Z" fill="#141b29"/>
+          <path d="M262 16Q290 16 302 28L318 58H266Z" fill="#141b29"/>
+          <path d="M14 78H323V83H14Z" fill="#5fd6d8"/>
+          <path d="M14 83H324V88Q324 94 316 94H20Q12 94 12 86Z" fill="#e9eef3"/>
+          <text x="30" y="70" fill="#ffffff" font-family="Segoe UI,Roboto,Arial,sans-serif" font-size="12.5" letter-spacing="1">CIDADE<tspan font-weight="700">SOL</tspan></text>
+          <circle cx="160" cy="64" r="9" fill="none" stroke="#F7C600" stroke-width="4" stroke-dasharray="12.1 2" transform="rotate(-60 160 64)"/>
+          <circle cx="66" cy="95" r="16" fill="#0d1117"/><circle cx="66" cy="95" r="8.5" fill="#9aa6b2"/>
+          <circle cx="248" cy="95" r="16" fill="#0d1117"/><circle cx="248" cy="95" r="8.5" fill="#9aa6b2"/>
+        </g>
+        <path class="ab-traco" pathLength="1" d="M14 22Q14 10 28 9L262 6Q292 6 306 22L322 54Q326 62 324 76V88Q324 94 316 94H20Q12 94 12 86V30Z"/>
+        <path class="ab-traco" pathLength="1" d="M22 18H252L258 52H22Z M262 16Q290 16 302 28L318 58H266Z"/>
+        <path class="ab-traco t2" pathLength="1" d="M258 10Q294 10 308 30L322 60 M14 78H323"/>
+        <path class="ab-traco t3" pathLength="1" d="M140 11L137 17 M170 10L167 16"/>
+        <circle class="ab-traco" pathLength="1" cx="66" cy="95" r="16"/><circle class="ab-traco" pathLength="1" cx="248" cy="95" r="16"/>
+        <path class="ab-farol" d="M322 70L420 58V86Z" fill="url(#abFarol)"/>
+        <circle class="ab-farol" cx="320" cy="71" r="3" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+  <div class="ab-final">
+    <img src="data:image/png;base64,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" alt="Grupo Brasileiro">
+    <div class="ab-sub"><i></i><span>Com você, aonde você for.</span><i></i></div>
+    <div class="ab-nome">Bem-vindo, <b id="abNome"></b></div>
+  </div>
+  <div class="ab-pular">TOQUE PARA PULAR</div>
+</div>
+</template>
+
 <script>
+/* ==========================================================
+   ABERTURA: ônibus Cidade Sol + logo do Grupo Brasileiro
+   Aparece só depois do login ou do cadastro (quem já está logado entra direto)
+========================================================== */
+
+let abTimer = null;
+
+function mostrarAbertura(nome){
+
+    fecharAbertura(true);
+
+    const modelo = document.getElementById("modeloAbertura");
+    document.body.appendChild(modelo.content.cloneNode(true));
+
+    document.getElementById("abNome").textContent = String(nome || "").trim().split(/\s+/)[0];
+
+    abTimer = setTimeout(()=>fecharAbertura(), 5600);
+
+}
+
+function fecharAbertura(naHora){
+
+    clearTimeout(abTimer);
+
+    const a = document.getElementById("abertura");
+
+    if(!a) return;
+
+    if(naHora){ a.remove(); return; }
+
+    a.classList.add("saindo");
+    setTimeout(()=>a.remove(), 450);
+
+}
+
 /* URLs dos Web Apps publicados no Apps Script (terminam em /exec) */
 /* Planilha de passageiros: roteiros diários e horas extras */
 const API_URL = "https://script.google.com/macros/s/AKfycbxlaICeFIas-kUecB4SCtBIadZwIXfTTrX65xjXmRq2gG3WS2ug_8-p09DvBBFKOial/exec";
 /* Planilha de atendimento: abrir e consultar chamados */
-const API_ATENDIMENTO_URL = "https://script.google.com/macros/s/AKfycbx5pL45nxusVk60sCW3Ak_LM_LPkHDUztcfWIQaz7Kb-8LfFYNhPTPsxDvB8JOO_-Ut/exec";
+const API_ATENDIMENTO_URL = "https://script.google.com/macros/s/AKfycbzXrqqCtlsMJ2SkMxX4_Fj1-sHmgvC6obccPn_XthyhMTawjRWFYbnOuWayxOm6D7Ri/exec";
 
 /* Opções de "Qual é a sua solicitação?".
    "valor" é exatamente o texto que vai para a planilha (igual ao Google Forms).
@@ -1667,6 +1782,7 @@ const ICONES = {
   send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  badge: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0"/><path d="M15 10h3"/><path d="M15 14h3"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
 };
 
@@ -1793,8 +1909,6 @@ const TEXTOS = {
     providencia: "Providência",
     finalizadoEm: "Finalizado em",
     aguardando: "Aguardando atendimento da nossa equipe.",
-    entrarTitulo: "Entre para ver seu embarque",
-    entrarSub: "Seu ponto, horário e atendimentos agora ficam protegidos por senha.",
     entBuscaIntro: "Digite seu <strong>nome e sobrenome</strong> como está no cadastro do transporte.",
     phEntNome: "Ex.: Maria Souza",
     entEscolha: "Selecione o seu nome:",
@@ -1838,7 +1952,46 @@ const TEXTOS = {
     novoChamadoArea: "Abrir um atendimento",
     sessaoExpirada: "Sua sessão expirou. Entre de novo.",
     verMinhaArea: "Voltar para minha área",
-    descAcesso: "Tentei acessar o portal com o nome {nome}, mas ele já aparece como cadastrado (ou esqueci a senha). Peço que confiram meus dados e liberem o acesso."
+    entrarTitulo: "Entre com seu ID",
+    entrarSub: "Seu roteiro, hora extra e atendimentos ficam protegidos por senha.",
+    abaEntrar: "Entrar",
+    abaPrimeiro: "Primeiro acesso",
+    lId: "ID do funcionário",
+    phId: "Ex.: 3440482",
+    lSenha: "Senha",
+    esqueciSenha: "Esqueci a senha / não fiz este cadastro",
+    paIntro: "Digite seu <strong>ID de funcionário</strong> (Global ID). Vamos localizar seu nome e sugerir uma senha.",
+    paVoceE: "Encontramos:",
+    idN: "ID {id}",
+    paSenhaTit: "Sugerimos esta senha",
+    paSenhaTxt: "Anote a senha ou troque por outra que você prefira (mínimo 6 caracteres). Para entrar depois, use seu <strong>ID</strong> e esta senha.",
+    gerarOutra: "Gerar outra",
+    copiar: "Copiar",
+    senhaCopiada: "Senha copiada.",
+    idInvalido: "Digite seu ID (só números).",
+    idNaoEncontrado: "Não encontramos o ID <strong>{id}</strong> no cadastro de funcionários. Abra um atendimento: nossa equipe confere seus dados e cadastra o seu ID. Quando o atendimento for finalizado, volte aqui e faça o primeiro acesso.",
+    naoTransportado: "Encontramos o ID de <strong>{nome}</strong>, mas esse nome não está na lista de passageiros do transporte. Se você usa o transporte, abra um atendimento: nossa equipe confere e libera o seu cadastro. Quando o atendimento for finalizado, volte aqui e faça o primeiro acesso.",
+    jaCadastradoId: "Este ID já tem cadastro (<strong>{nome}</strong>). Se é você, entre com sua senha. Se você <strong>não fez este cadastro</strong> ou esqueceu a senha, abra um atendimento: nossa equipe confere e libera o acesso.",
+    semCadastro: "Este ID ainda não tem senha. Faça o primeiro acesso.",
+    ocupado: "Muitas consultas agora. Tente de novo em alguns minutos.",
+    irPrimeiro: "Fazer o primeiro acesso",
+    irEntrar: "Entrar com minha senha",
+    abrirAtendimento: "Abrir atendimento",
+    menuIntro: "O que você quer consultar?",
+    opRoteiro: "Consulta roteiro diário",
+    opRoteiroVazio: "Nenhum roteiro encontrado para você",
+    opHE: "Hora extra",
+    opHE1: "1 programação",
+    opHEn: "{n} programações",
+    opHEVazio: "Nenhuma hora extra programada",
+    opProt: "Protocolos",
+    opProtN: "{n} atendimento(s) · {a} em aberto",
+    opProtVazio: "Nenhum atendimento aberto ainda",
+    voltarMenu: "Voltar",
+    descAcesso: "Tentei acessar o portal com o ID {id}, mas ele já aparece como cadastrado (ou esqueci a senha). Peço que confiram meus dados e liberem o acesso.",
+    descIdNaoEncontrado: "Meu ID {id} não foi encontrado no portal. Peço que cadastrem o meu ID para eu criar minha senha.",
+    descNaoTransportado: "Meu ID {id} não aparece na lista de passageiros do portal. Uso o transporte e peço que confiram meu cadastro e roteiro.",
+    descSemRoteiro: "Entrei no portal com o ID {id}, mas meu roteiro não aparece. Peço que confiram."
   },
   en: {
     htmlLang: "en",
@@ -1952,8 +2105,6 @@ const TEXTOS = {
     providencia: "Action taken",
     finalizadoEm: "Closed on",
     aguardando: "Waiting for our team to handle it.",
-    entrarTitulo: "Log in to see your boarding",
-    entrarSub: "Your stop, time and support requests are now password protected.",
     entBuscaIntro: "Type your <strong>first and last name</strong> as registered for the transport.",
     phEntNome: "E.g.: Maria Souza",
     entEscolha: "Select your name:",
@@ -1997,7 +2148,42 @@ const TEXTOS = {
     novoChamadoArea: "Open a support request",
     sessaoExpirada: "Your session expired. Please log in again.",
     verMinhaArea: "Back to my area",
-    descAcesso: "Tentei acessar o portal com o nome {nome}, mas ele já aparece como cadastrado (ou esqueci a senha). Peço que confiram meus dados e liberem o acesso."
+    entrarTitulo: "Sign in with your ID",
+    entrarSub: "Your route, overtime and support requests are protected by a password.",
+    abaEntrar: "Sign in",
+    abaPrimeiro: "First access",
+    lId: "Employee ID",
+    phId: "e.g. 3440482",
+    lSenha: "Password",
+    esqueciSenha: "Forgot my password / I did not register",
+    paIntro: "Type your <strong>employee ID</strong> (Global ID). We will find your name and suggest a password.",
+    paVoceE: "We found:",
+    idN: "ID {id}",
+    paSenhaTit: "Suggested password",
+    paSenhaTxt: "Write it down or change it to one you prefer (at least 6 characters). Next time, sign in with your <strong>ID</strong> and this password.",
+    gerarOutra: "Generate another",
+    copiar: "Copy",
+    senhaCopiada: "Password copied.",
+    idInvalido: "Type your ID (numbers only).",
+    idNaoEncontrado: "We could not find ID <strong>{id}</strong> in the employee list. Open a support request: our team will check your details and register your ID. When the request is closed, come back and do your first access.",
+    naoTransportado: "We found the ID of <strong>{nome}</strong>, but this name is not on the transport passenger list. If you use the transport, open a support request: our team will check and enable your registration. When the request is closed, come back and do your first access.",
+    jaCadastradoId: "This ID is already registered (<strong>{nome}</strong>). If it is you, sign in with your password. If you <strong>did not register</strong> or forgot your password, open a support request: our team will check and release access.",
+    semCadastro: "This ID has no password yet. Do your first access.",
+    ocupado: "Too many lookups right now. Try again in a few minutes.",
+    irPrimeiro: "Do my first access",
+    irEntrar: "Sign in with my password",
+    abrirAtendimento: "Open a support request",
+    menuIntro: "What do you want to see?",
+    opRoteiro: "Daily route",
+    opRoteiroVazio: "No route found for you",
+    opHE: "Overtime",
+    opHE1: "1 schedule",
+    opHEn: "{n} schedules",
+    opHEVazio: "No overtime scheduled",
+    opProt: "Protocols",
+    opProtN: "{n} request(s) · {a} open",
+    opProtVazio: "No support requests yet",
+    voltarMenu: "Back"
   },
   zh: {
     htmlLang: "zh-CN",
@@ -2111,8 +2297,6 @@ const TEXTOS = {
     providencia: "处理措施",
     finalizadoEm: "完成时间",
     aguardando: "等待我们的团队处理。",
-    entrarTitulo: "登录查看您的乘车信息",
-    entrarSub: "您的站点、时间和服务请求现在受密码保护。",
     entBuscaIntro: "请输入您在班车登记中的<strong>姓名</strong>（名和姓）。",
     phEntNome: "例如：Maria Souza",
     entEscolha: "请选择您的名字：",
@@ -2156,7 +2340,42 @@ const TEXTOS = {
     novoChamadoArea: "提交服务请求",
     sessaoExpirada: "登录已过期，请重新登录。",
     verMinhaArea: "返回我的页面",
-    descAcesso: "Tentei acessar o portal com o nome {nome}, mas ele já aparece como cadastrado (ou esqueci a senha). Peço que confiram meus dados e liberem o acesso."
+    entrarTitulo: "使用工号登录",
+    entrarSub: "您的路线、加班和服务请求都受密码保护。",
+    abaEntrar: "登录",
+    abaPrimeiro: "首次访问",
+    lId: "员工工号",
+    phId: "例如：3440482",
+    lSenha: "密码",
+    esqueciSenha: "忘记密码 / 不是我注册的",
+    paIntro: "请输入您的<strong>员工工号</strong>（Global ID）。我们会找到您的姓名并建议一个密码。",
+    paVoceE: "已找到：",
+    idN: "工号 {id}",
+    paSenhaTit: "建议密码",
+    paSenhaTxt: "请记下密码，或改成您喜欢的密码（至少 6 个字符）。以后请用<strong>工号</strong>和此密码登录。",
+    gerarOutra: "换一个",
+    copiar: "复制",
+    senhaCopiada: "密码已复制。",
+    idInvalido: "请输入工号（仅数字）。",
+    idNaoEncontrado: "员工名单中没有工号 <strong>{id}</strong>。请提交服务请求：我们的团队核实后会为您登记工号。请求完成后，请回来进行首次访问。",
+    naoTransportado: "已找到 <strong>{nome}</strong> 的工号，但该姓名不在班车乘客名单中。如果您乘坐班车，请提交服务请求：我们的团队核实后会开通您的账号。请求完成后，请回来进行首次访问。",
+    jaCadastradoId: "此工号已注册（<strong>{nome}</strong>）。如果是您本人，请用密码登录。如果<strong>不是您注册的</strong>或忘记了密码，请提交服务请求：我们的团队核实后会重新开放访问。",
+    semCadastro: "此工号还没有密码。请进行首次访问。",
+    ocupado: "当前查询过多，请几分钟后再试。",
+    irPrimeiro: "进行首次访问",
+    irEntrar: "用密码登录",
+    abrirAtendimento: "提交服务请求",
+    menuIntro: "您想查看什么？",
+    opRoteiro: "日常路线",
+    opRoteiroVazio: "没有找到您的路线",
+    opHE: "加班",
+    opHE1: "1 个安排",
+    opHEn: "{n} 个安排",
+    opHEVazio: "没有加班安排",
+    opProt: "服务请求",
+    opProtN: "{n} 个请求 · {a} 个处理中",
+    opProtVazio: "还没有服务请求",
+    voltarMenu: "返回"
   }
 };
 
@@ -2187,10 +2406,10 @@ function aplicarIdioma() {
     b.classList.toggle("active", b.dataset.lang === idioma)
   );
   document.getElementById("tituloHero").innerHTML = t(at ? "heroAt" : "hero");
-  document.getElementById("entTermo").placeholder = t("phEntNome");
+  document.getElementById("entId").placeholder = t("phId");
+  document.getElementById("paId").placeholder = t("phId");
   document.getElementById("tsAtual").placeholder = t("phSenhaAtual");
   document.getElementById("tsNova").placeholder = t("phNovaSenha");
-  document.getElementById("entSenha2").placeholder = t("phSenha2");
   document.getElementById("fRoteiro").placeholder = t("phRoteiro");
   document.title = t(at ? "tituloPaginaAt" : "tituloPagina");
   renderWizard();
@@ -2201,7 +2420,7 @@ function aplicarIdioma() {
 /* NAVEGAÇÃO ENTRE PÁGINAS
    início = tela de entrar (sem login) ou área do passageiro (com login);
    #atendimento e #atendimento/PROTOCOLO (abre a consulta do chamado).
-   #roteiros e #hora-extra (links antigos) levam ao início. */
+   Logado: #roteiros, #hora-extra e #protocolos abrem cada opção do menu (sem login, pedem o login antes). */
 function irPara(destino) {
   const novo = destino === "inicio" ? "" : "#" + destino;
   if (location.hash === novo) return mostrarTela();
@@ -2216,6 +2435,7 @@ function mostrarTela() {
   const hash = decodeURIComponent(location.hash.replace("#", ""));
   const partes = hash.split("/");
   tela = partes[0] === "atendimento" ? "atendimento" : "inicio";
+  areaVista = { roteiros: "roteiro", "hora-extra": "he", protocolos: "protocolos" }[partes[0]] || "menu";
   const at = tela === "atendimento";
   const logado = !!sessao;
 
@@ -2265,9 +2485,6 @@ document.addEventListener("DOMContentLoaded", () => {
   pintarIcones();
   irPasso(1, false);
 
-  document.getElementById("entTermo").addEventListener("keydown", e => {
-    if (e.key === "Enter") buscarNomes();
-  });
   document.getElementById("campoProtocolo").addEventListener("keydown", e => {
     if (e.key === "Enter") consultarChamado();
   });
@@ -2325,14 +2542,13 @@ function chamarApi(corpo, url = API_URL) {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(corpo)
-  })
-  .catch(() => {
-    throw new Error("sem resposta do Apps Script (confira se a implantação está com acesso \"Qualquer pessoa\")");
-  })
-  .then(r => r.text())
-  .then(txt => {
+  }).then(r => r.text()).then(txt => {
     try { return JSON.parse(txt); }
-    catch (e) { throw new Error("o Apps Script não devolveu JSON (confira se a implantação está na versão nova e se o doPost existe)"); }
+    catch (e) {
+      // o Google devolveu uma página (login, autorização ou erro) no lugar do JSON
+      console.error("Resposta não-JSON do Apps Script:", txt.slice(0, 500));
+      throw new Error("Resposta inválida do servidor (a implantação do Apps Script precisa ser conferida).");
+    }
   });
 }
 
@@ -2350,30 +2566,39 @@ function mostrarMsg(chave) {
   renderAtual();
 }
 
-/* ================= LOGIN DO PASSAGEIRO =================
-   O nome escolhido fica vinculado a quem cria a senha primeiro. Nome já cadastrado:
-   só entra com a senha; quem não fez o cadastro abre um atendimento e a equipe libera.
+/* ================= LOGIN DO PASSAGEIRO (por ID) =================
+   Login = ID do funcionário (Global ID) + senha. Primeiro acesso: digita o ID, o portal mostra
+   o nome (abreviado), sugere uma senha e cria o acesso. Só faz o primeiro acesso quem está na
+   lista de passageiros (ou foi cadastrado pela equipe); ID não encontrado = abrir atendimento.
+   ID já cadastrado: só entra com a senha; quem não fez o cadastro abre um atendimento e a equipe libera.
    A sessão (token assinado pelo Apps Script) fica salva neste aparelho por 30 dias. */
-
-let sessao = null;  // { token, nome }
+let sessao = null;  // { token, nome, id }
 let area = null;    // dados da área do passageiro (roteiros, horaExtra, chamados)
-let ent = { passo: "busca", nomes: [], total: 0, nome: "", cadastrado: false, msg: "" };
+let areaVista = "menu";   // menu | roteiro | he | protocolos
+let ent = novoEnt("primeiro");
 let chamadoAberto = "";
+
+function novoEnt(modo) {
+  return { modo, passo: "id", id: "", nome: "", msg: "", vars: null, botoes: [], detalhe: null };
+}
+
+function ultimoId() {
+  try { return localStorage.getItem("portalBydUltimoId") || ""; } catch (e) { return ""; }
+}
 
 function lerSessao() {
   try { sessao = JSON.parse(localStorage.getItem("portalBydSessao") || "null"); } catch (e) { sessao = null; }
-  if (!sessao || !sessao.token) sessao = null;
-  // sem sessão, mas este aparelho já entrou antes: abre direto na senha desse nome
-  let ultimo = "";
-  try { ultimo = localStorage.getItem("portalBydUltimoNome") || ""; } catch (e) {}
-  if (!sessao && ultimo) ent = { passo: "senha", nomes: [], total: 0, nome: ultimo, cadastrado: true, msg: "" };
+  if (!sessao || !sessao.token || !sessao.id) sessao = null; // sessões antigas (login por nome) entram de novo
+  // aparelho que já entrou antes abre em "Entrar" com o ID preenchido; aparelho novo abre no primeiro acesso
+  ent = novoEnt(ultimoId() ? "entrar" : "primeiro");
 }
 
-function guardarSessao(token, nome) {
-  sessao = { token, nome };
+function guardarSessao(token, nome, id) {
+  sessao = { token, nome, id };
   try {
     localStorage.setItem("portalBydSessao", JSON.stringify(sessao));
-    localStorage.setItem("portalBydUltimoNome", nome);
+    localStorage.setItem("portalBydUltimoId", id);
+    localStorage.removeItem("portalBydUltimoNome");
   } catch (e) {}
 }
 
@@ -2385,183 +2610,225 @@ function encerrarSessao() {
 
 function sair() {
   encerrarSessao();
-  ent = { passo: "busca", nomes: [], total: 0, nome: "", cadastrado: false, msg: "" };
+  ent = novoEnt("entrar");
   abrirTrocaSenha(false);
   irPara("inicio");
 }
-
-
-/* ABERTURA: data e relógio (fuso da Bahia) */
-function relogioAbertura() {
-  const d = document.getElementById("abData"), h = document.getElementById("abHora");
-  if (!d || !h) return;
-  const loc = ({ pt: "pt-BR", en: "en-US", zh: "zh-CN" })[idioma] || "pt-BR";
-  const agora = new Date();
-  const txt = new Intl.DateTimeFormat(loc, { timeZone: "America/Bahia", weekday: "long", day: "numeric", month: "long" }).format(agora);
-  d.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
-  h.textContent = new Intl.DateTimeFormat(loc, { timeZone: "America/Bahia", hour: "2-digit", minute: "2-digit", hour12: false }).format(agora);
-}
-setInterval(relogioAbertura, 1000);
 
 function iniciais(nome) {
   const p = String(nome || "").trim().split(/\s+/);
   return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
 }
 
-/* ---- tela de entrar ---- */
+function soNumeros(campo) {
+  const v = campo.value.replace(/\D/g, "");
+  if (v !== campo.value) campo.value = v;
+}
+
+/* ---- tela de entrar: abas "Entrar" e "Primeiro acesso" ---- */
 function renderEntrar() {
-  const naBusca = ent.passo === "busca";
-  document.getElementById("ent-busca").classList.toggle("hidden", !naBusca);
-  document.getElementById("ent-senha").classList.toggle("hidden", naBusca);
+  const primeiro = ent.modo === "primeiro";
+  [["abaEntEntrar", !primeiro], ["abaEntPrimeiro", primeiro]].forEach(([id, ativa]) => {
+    const b = document.getElementById(id);
+    b.classList.toggle("ativa", ativa);
+    b.setAttribute("aria-selected", String(ativa));
+  });
+  document.getElementById("ent-login").classList.toggle("hidden", primeiro);
+  document.getElementById("ent-primeiro").classList.toggle("hidden", !primeiro);
+  document.getElementById("pa-id").classList.toggle("hidden", ent.passo !== "id");
+  document.getElementById("pa-senha").classList.toggle("hidden", ent.passo !== "senha");
 
-  if (naBusca) {
-    const lista = document.getElementById("entLista");
-    if (ent.msg) {
-      lista.innerHTML = `<div class="msg fade">${t(ent.msg, ent.vars)}${ent.detalhe ? detalheErro(ent.detalhe) : ""}</div>`;
-    } else if (ent.nomes.length) {
-      lista.innerHTML = `<div class="fade"><p class="aviso-opcoes">${t("entEscolha")}</p>
-        ${ent.nomes.map((n, i) => `
-          <button class="nome-opcao" onclick="escolherNome(${i})">
-            <span class="avatar">${esc(iniciais(n.nome))}</span>
-            <strong>${esc(n.nome)}</strong>
-            ${n.cadastrado ? `<span class="tag-cad">${t("tagCadastrado")}</span>` : ""}
-            <span class="tipo-seta">${ic("chev")}</span>
-          </button>`).join("")}
-        ${ent.total > ent.nomes.length ? `<p class="msg">${t("mostrando", { a: ent.nomes.length, b: ent.total })}</p>` : ""}</div>`;
-    } else {
-      lista.innerHTML = "";
-    }
-    return;
+  const campoId = document.getElementById("entId");
+  if (!campoId.value && ultimoId()) campoId.value = ultimoId();
+  if (primeiro && ent.passo === "senha") {
+    document.getElementById("paNome").textContent = ent.nome;
+    document.getElementById("paIdTxt").textContent = t("idN", { id: ent.id });
+    document.getElementById("paAvatar").textContent = iniciais(ent.nome);
+    document.getElementById("paUsuario").value = ent.id;
   }
-
-  const novo = !ent.cadastrado;
-  document.getElementById("entNome").textContent = ent.nome;
-  document.getElementById("entUsuario").value = ent.nome;
-  document.getElementById("entAvatar").textContent = iniciais(ent.nome);
-  document.getElementById("entAvisoCad").classList.toggle("hidden", novo);
-  document.getElementById("entAvisoNovo").classList.toggle("hidden", !novo);
-  document.getElementById("entSenha2Box").classList.toggle("hidden", !novo);
-  const senha = document.getElementById("entSenha");
-  senha.placeholder = t(novo ? "phSenhaNova" : "phSenha");
-  senha.autocomplete = novo ? "new-password" : "current-password";
-  document.getElementById("btnEntrarTxt").textContent = t(novo ? "criarAcesso" : "entrar");
-  document.getElementById("entMsg").innerHTML = ent.msg
-    ? `<div class="msg fade">${t(ent.msg, ent.vars)}${ent.detalhe ? detalheErro(ent.detalhe) : ""}</div>` : "";
+  document.getElementById("entMsg").innerHTML = htmlMsgEnt();
 }
 
-function msgEntrar(chave, vars, detalhe) {
-  ent.msg = chave;
-  ent.vars = vars;
-  ent.detalhe = detalhe;
+function htmlMsgEnt() {
+  if (!ent.msg) return "";
+  const botao = {
+    atendimento: `<button class="btn-acesso" onclick="ajudaAcesso()">${ic("msg")}${t("abrirAtendimento")}</button>`,
+    acesso: `<button class="btn-acesso" onclick="ajudaAcesso()">${ic("msg")}${t("abrirAtAcesso")}</button>`,
+    primeiro: `<button class="btn-sec-claro" onclick="modoEntrar('primeiro', true)">${ic("key")}${t("irPrimeiro")}</button>`,
+    entrar: `<button class="btn-sec-claro" onclick="modoEntrar('entrar', true)">${ic("login")}${t("irEntrar")}</button>`
+  };
+  const alerta = ent.botoes.some(b => b === "atendimento" || b === "acesso");
+  return `<div class="msg fade${alerta ? " msg-alerta" : ""}">${t(ent.msg, ent.vars)}${ent.detalhe ? detalheErro(ent.detalhe) : ""}
+    ${ent.botoes.map(b => botao[b]).join("")}</div>`;
+}
+
+function msgEntrar(chave, vars, botoes, detalhe) {
+  ent.msg = chave || "";
+  ent.vars = vars || null;
+  ent.botoes = botoes || [];
+  ent.detalhe = detalhe || null;
   renderEntrar();
 }
 
-function buscarNomes() {
-  const termo = document.getElementById("entTermo").value.trim();
-  ent.nomes = [];
-  if (normalizar(termo).split(" ").filter(w => w.length > 1).length < 2) return msgEntrar("entMin");
-
-  const btn = document.getElementById("btnEntBuscar");
-  btn.disabled = true;
-  msgEntrar("");
-  document.getElementById("entLista").innerHTML = `<div id="loading" style="display:block">${t("carregando")}</div>`;
-
-  chamarApi({ acao: "buscarNomes", termo })
-    .then(r => {
-      if (!r.ok) return msgEntrar(r.erro && /sobrenome/.test(r.erro) ? "entMin" : "erroConexao", null, r.erro && new Error(r.erro));
-      if (!r.nomes.length) return msgEntrar("entNada");
-      ent.nomes = r.nomes;
-      ent.total = r.total;
-      // um resultado só: já vai para a senha
-      if (r.nomes.length === 1) return escolherNome(0);
-      msgEntrar("");
-    })
-    .catch(err => msgEntrar("erroConexao", null, err))
-    .finally(() => { btn.disabled = false; });
-}
-
-function escolherNome(i) {
-  const n = ent.nomes[i];
-  ent.passo = "senha";
-  ent.nome = n.nome;
-  ent.cadastrado = n.cadastrado;
-  ent.msg = "";
+/* troca de aba; com manterId, leva o ID já digitado */
+function modoEntrar(modo, manterId) {
+  const id = manterId ? (document.getElementById(ent.modo === "primeiro" ? "paId" : "entId").value || ent.id) : "";
+  ent = novoEnt(modo);
+  ent.id = id;
+  if (id) {
+    document.getElementById("entId").value = id;
+    document.getElementById("paId").value = id;
+  }
   document.getElementById("entSenha").value = "";
-  document.getElementById("entSenha2").value = "";
   renderEntrar();
-  document.getElementById("entSenha").focus();
+  const foco = modo === "primeiro" ? "paId" : (document.getElementById("entId").value ? "entSenha" : "entId");
+  document.getElementById(foco).focus();
 }
 
-function trocarNome() {
-  ent.passo = "busca";
-  ent.msg = "";
-  try { localStorage.removeItem("portalBydUltimoNome"); } catch (e) {}
-  renderEntrar();
-  document.getElementById("entTermo").focus();
-}
-
-function verSenha(btn) {
-  const campo = document.getElementById("entSenha");
+function verSenha(btn, campoId) {
+  const campo = document.getElementById(campoId);
   const mostrar = campo.type === "password";
   campo.type = mostrar ? "text" : "password";
-  document.getElementById("entSenha2").type = campo.type;
   btn.innerHTML = ic(mostrar ? "eyeOff" : "eye");
 }
 
-function enviarSenha(ev) {
+/* ---- entrar: ID + senha ---- */
+function entrarComId(ev) {
   ev.preventDefault();
+  const id = document.getElementById("entId").value.replace(/\D/g, "");
   const senha = document.getElementById("entSenha").value;
-  const novo = !ent.cadastrado;
-  if (novo && senha.length < 6) return msgEntrar("senhaCurta");
-  if (novo && senha !== document.getElementById("entSenha2").value) return msgEntrar("senhasDiferentes");
+  ent.id = id;
+  if (id.length < 3) return msgEntrar("idInvalido");
   if (!senha) return msgEntrar("phSenha");
 
   const btn = document.getElementById("btnEntrar");
   btn.disabled = true;
   msgEntrar("");
-
-  chamarApi({ acao: novo ? "cadastrar" : "entrar", nome: ent.nome, senha })
+  chamarApi({ acao: "entrar", id, senha })
     .then(r => {
-      if (r.ok) {
-        guardarSessao(r.token, r.nome || ent.nome);
-        document.getElementById("entSenha").value = "";
-        document.getElementById("entSenha2").value = "";
-        ent = { passo: "busca", nomes: [], total: 0, nome: "", cadastrado: false, msg: "" };
-        area = null;
-        return mostrarTela();
-      }
-      if (r.codigo === "jaCadastrado") {           // alguém cadastrou este nome antes
-        ent.cadastrado = true;
-        document.getElementById("entSenha").value = "";
-        return msgEntrar("");
-      }
-      if (r.codigo === "semCadastro") {            // cadastro foi liberado pela equipe
-        ent.cadastrado = false;
-        return msgEntrar("");
-      }
-      if (r.codigo === "senhaErrada") return msgEntrar("senhaErrada", { n: r.restam });
-      if (r.codigo === "bloqueado") return msgEntrar("bloqueado", { n: r.minutos });
-      if (r.codigo === "senhaCurta") return msgEntrar("senhaCurta");
-      if (r.codigo === "naoEncontrado") return msgEntrar("naoEncontrado");
-      msgEntrar("erroConexao", null, new Error(r.erro || "erro"));
+      if (r.ok) return entrou(r);
+      document.getElementById("entSenha").value = "";
+      if (r.codigo === "senhaErrada") return msgEntrar("senhaErrada", { n: r.restam }, ["acesso"]);
+      if (r.codigo === "bloqueado") return msgEntrar("bloqueado", { n: r.minutos }, ["acesso"]);
+      if (r.codigo === "semCadastro") return msgEntrar("semCadastro", null, ["primeiro"]);
+      if (r.codigo === "naoEncontrado") return msgEntrar("idNaoEncontrado", { id }, ["atendimento"]);
+      msgEntrar("erroConexao", null, [], new Error(r.erro || "erro"));
     })
-    .catch(err => msgEntrar("erroConexao", null, err))
+    .catch(err => msgEntrar("erroConexao", null, [], err))
     .finally(() => { btn.disabled = false; });
 }
 
-/* "Não fui eu / esqueci a senha": atendimento com o motivo de acesso e o nome preenchido */
+/* ---- primeiro acesso: ID -> nome -> senha sugerida ---- */
+function consultarId() {
+  const id = document.getElementById("paId").value.replace(/\D/g, "");
+  ent.id = id;
+  if (id.length < 3) return msgEntrar("idInvalido");
+
+  const btn = document.getElementById("btnPaBuscar");
+  btn.disabled = true;
+  msgEntrar("");
+  document.getElementById("entMsg").innerHTML = `<div id="loading" style="display:block">${t("carregando")}</div>`;
+  chamarApi({ acao: "consultarId", id })
+    .then(r => {
+      if (r.ok && r.cadastrado) {
+        ent.nome = r.nome;
+        return msgEntrar("jaCadastradoId", { nome: esc(r.nome) }, ["entrar", "acesso"]);
+      }
+      if (r.ok) {
+        ent.passo = "senha";
+        ent.id = r.id;
+        ent.nome = r.nome;
+        document.getElementById("paSenha").value = sugerirSenha();
+        msgEntrar("");
+        return;
+      }
+      if (r.codigo === "naoEncontrado") return msgEntrar("idNaoEncontrado", { id }, ["atendimento"]);
+      if (r.codigo === "naoTransportado") return msgEntrar("naoTransportado", { nome: esc(r.nome) }, ["atendimento"]);
+      if (r.codigo === "idInvalido") return msgEntrar("idInvalido");
+      if (r.codigo === "ocupado") return msgEntrar("ocupado");
+      msgEntrar("erroConexao", null, [], new Error(r.erro || "erro"));
+    })
+    .catch(err => msgEntrar("erroConexao", null, [], err))
+    .finally(() => { btn.disabled = false; });
+}
+
+function paVoltar() {
+  ent.passo = "id";
+  msgEntrar("");
+  document.getElementById("paId").focus();
+}
+
+/* senha fácil de anotar: 3 sílabas + 2 números (ex.: Bamelu47) */
+function sugerirSenha() {
+  const c = "bcdfgjklmnprstvz", v = "aeiou", n = new Uint32Array(7);
+  crypto.getRandomValues(n);
+  let s = "";
+  for (let i = 0; i < 3; i++) s += c[n[i * 2] % c.length] + v[n[i * 2 + 1] % v.length];
+  return s[0].toUpperCase() + s.slice(1) + String(10 + n[6] % 90);
+}
+
+function novaSugestao() {
+  const campo = document.getElementById("paSenha");
+  campo.value = sugerirSenha();
+  campo.focus();
+}
+
+function copiarSenha() {
+  const senha = document.getElementById("paSenha").value;
+  const ok = () => msgEntrar("senhaCopiada");
+  if (navigator.clipboard) navigator.clipboard.writeText(senha).then(ok).catch(() => {});
+}
+
+function criarAcesso(ev) {
+  ev.preventDefault();
+  const senha = document.getElementById("paSenha").value;
+  if (senha.length < 6) return msgEntrar("senhaCurta");
+
+  const btn = document.getElementById("btnPaCriar");
+  btn.disabled = true;
+  msgEntrar("");
+  chamarApi({ acao: "cadastrar", id: ent.id, senha })
+    .then(r => {
+      if (r.ok) return entrou(r);
+      if (r.codigo === "jaCadastrado") { ent.passo = "id"; return msgEntrar("jaCadastradoId", { nome: esc(ent.nome) }, ["entrar", "acesso"]); }
+      if (r.codigo === "naoTransportado") { ent.passo = "id"; return msgEntrar("naoTransportado", { nome: esc(ent.nome) }, ["atendimento"]); }
+      if (r.codigo === "naoEncontrado") { ent.passo = "id"; return msgEntrar("idNaoEncontrado", { id: ent.id }, ["atendimento"]); }
+      if (r.codigo === "senhaCurta") return msgEntrar("senhaCurta");
+      msgEntrar("erroConexao", null, [], new Error(r.erro || "erro"));
+    })
+    .catch(err => msgEntrar("erroConexao", null, [], err))
+    .finally(() => { btn.disabled = false; });
+}
+
+/* login ou cadastro deu certo: abertura e menu */
+function entrou(r) {
+  guardarSessao(r.token, r.nome, r.id);
+  document.getElementById("entSenha").value = "";
+  document.getElementById("paSenha").value = "";
+  document.getElementById("entId").value = r.id;
+  ent = novoEnt("entrar");
+  area = null;
+  novoChamado(); // limpa o atendimento que a pessoa tenha começado antes de entrar
+  mostrarAbertura(sessao.nome); // abertura só depois do login/cadastro (quem já está logado entra direto)
+  mostrarTela();
+}
+
+/* atendimento já com o motivo "Acesso ao portal" e o ID na descrição */
 function ajudaAcesso() {
-  abrirAtendimentoCom("lock", ent.nome, t("descAcesso", { nome: ent.nome }));
+  const desc = { idNaoEncontrado: "descIdNaoEncontrado", naoTransportado: "descNaoTransportado" }[ent.msg] || "descAcesso";
+  const id = ent.id || document.getElementById("entId").value || document.getElementById("paId").value || "-";
+  abrirAtendimentoCom("lock", "", t(desc, { id }), true);
 }
 
 /* Leva ao atendimento já com o motivo escolhido */
-function abrirAtendimentoCom(icone, nome, descricao) {
+function abrirAtendimentoCom(icone, nome, descricao, trocarDescricao) {
   abaAt = "abrir";
   if (!document.getElementById("sucessoChamado").classList.contains("hidden")) novoChamado();
   tipoSel = TIPOS_SOLICITACAO.findIndex(o => o.icone === icone);
   if (nome) document.getElementById("fNome").value = nome;
-  if (descricao && !document.getElementById("fDescricao").value) {
-    document.getElementById("fDescricao").value = descricao;
+  const campo = document.getElementById("fDescricao");
+  if (descricao && (trocarDescricao || !campo.value)) {
+    campo.value = descricao;
     document.getElementById("contador").textContent = descricao.length;
   }
   irPara("atendimento");
@@ -2569,9 +2836,9 @@ function abrirAtendimentoCom(icone, nome, descricao) {
   irPasso(tipoSel > -1 ? 2 : 1);
 }
 
-/* "Não encontrou seus dados?" (área sem roteiro) */
+/* "Não encontrou seu roteiro?" (área sem roteiro) */
 function abrirAjuda() {
-  abrirAtendimentoCom("bus", sessao && sessao.nome);
+  abrirAtendimentoCom("bus", sessao && sessao.nome, sessao && t("descSemRoteiro", { id: sessao.id }));
 }
 
 /* Logado: o formulário de atendimento já vem com nome e linha */
@@ -2594,14 +2861,16 @@ function carregarArea(manual) {
   chamarApi({ acao: "minhaArea", token: sessao.token })
     .then(r => {
       if (r.login) {
-        const nome = sessao && sessao.nome;
+        const id = sessao && sessao.id;
         encerrarSessao();
-        ent = { passo: nome ? "senha" : "busca", nomes: [], total: 0, nome: nome || "", cadastrado: true, msg: "sessaoExpirada" };
+        ent = novoEnt("entrar");
+        if (id) document.getElementById("entId").value = id;
+        ent.msg = "sessaoExpirada";
         return mostrarTela();
       }
       if (!r.ok) throw new Error(r.erro || "erro");
       area = r;
-      if (r.nome && r.nome !== sessao.nome) guardarSessao(sessao.token, r.nome);
+      if (r.nome && r.nome !== sessao.nome) guardarSessao(sessao.token, r.nome, sessao.id);
       renderArea();
     })
     .catch(err => {
@@ -2644,33 +2913,60 @@ function alternarChamado(i) {
   renderArea();
 }
 
+/* menu com as três opções depois do login */
+function menuAreaHtml() {
+  const r = area.roteiros, he = area.horaExtra, ch = area.chamados;
+  const abertos = ch.filter(c => c.status !== "finalizado").length;
+  const opcao = (hash, icone, cls, titulo, sub, badge) => `
+    <button class="opcao-area ${cls} fade" onclick="irPara('${hash}')">
+      <span class="oa-ic">${ic(icone)}</span>
+      <span class="oa-txt"><strong>${t(titulo)}${badge ? `<span class="oa-badge">${badge}</span>` : ""}</strong><small>${sub}</small></span>
+      <span class="tipo-seta">${ic("chev")}</span>
+    </button>`;
+  return `<p class="menu-intro">${t("menuIntro")}</p>` +
+    opcao("roteiros", "bus", "oa-rot", "opRoteiro",
+      r.length ? esc([r[0].linha, r[0].hora].filter(Boolean).join(" · ")) : t("opRoteiroVazio")) +
+    opcao("hora-extra", "clock", "oa-he", "opHE",
+      he.length ? t(he.length === 1 ? "opHE1" : "opHEn", { n: he.length }) : t("opHEVazio"), he.length) +
+    opcao("protocolos", "msg", "oa-prot", "opProt",
+      ch.length ? t("opProtN", { n: ch.length, a: abertos }) : t("opProtVazio"), abertos);
+}
+
 function renderArea(esqueleto) {
   document.getElementById("areaNome").textContent = sessao ? sessao.nome : "";
-  const pn = String(sessao && sessao.nome || "").trim().split(/\s+/)[0] || "";
-  document.getElementById("areaPrimeiro").textContent = pn.charAt(0).toUpperCase() + pn.slice(1).toLowerCase();
-  relogioAbertura();
+  document.getElementById("areaId").textContent = sessao ? t("idN", { id: sessao.id }) : "";
   document.getElementById("areaAvatar").textContent = iniciais(sessao && sessao.nome);
   const caixa = document.getElementById("areaConteudo");
   if (esqueleto || !area) {
     caixa.innerHTML = '<div class="esqueleto-area"></div>'.repeat(3);
     return;
   }
+  if (areaVista === "menu") {
+    caixa.innerHTML = menuAreaHtml();
+    return;
+  }
   const secao = (icone, titulo, qtd, corpo) => `
-    <section class="secao-area">
-      <h3>${ic(icone)}${t(titulo)}${qtd ? `<span class="cont">${qtd}</span>` : ""}</h3>
-      ${corpo}
-    </section>`;
+    <div class="vista-area fade">
+      <button class="btn-voltar" onclick="irPara('inicio')">${ic("back")}${t("voltarMenu")}</button>
+      <section class="secao-area">
+        <h3>${ic(icone)}${t(titulo)}${qtd ? `<span class="cont">${qtd}</span>` : ""}</h3>
+        ${corpo}
+      </section>
+    </div>`;
 
-  caixa.innerHTML =
-    secao("bus", "secEmbarque", area.roteiros.length > 1 ? area.roteiros.length : 0,
+  if (areaVista === "roteiro") {
+    caixa.innerHTML = secao("bus", "opRoteiro", area.roteiros.length > 1 ? area.roteiros.length : 0,
       area.roteiros.length
         ? area.roteiros.map(p => cardHtml(p, false)).join("")
-        : `<div class="msg">${t("semRoteiro")}</div><button class="btn-ajuda" onclick="abrirAjuda()">${t("ajuda")}</button>`) +
-    secao("clock", "secHE", area.horaExtra.length,
-      area.horaExtra.length ? area.horaExtra.map(p => cardHtml(p, true)).join("") : `<p class="vazio">${t("semHE")}</p>`) +
-    secao("msg", "secAt", area.chamados.length,
+        : `<div class="msg">${t("semRoteiro")}</div><button class="btn-ajuda" onclick="abrirAjuda()">${t("ajuda")}</button>`);
+  } else if (areaVista === "he") {
+    caixa.innerHTML = secao("clock", "secHE", area.horaExtra.length,
+      area.horaExtra.length ? area.horaExtra.map(p => cardHtml(p, true)).join("") : `<p class="vazio">${t("semHE")}</p>`);
+  } else {
+    caixa.innerHTML = secao("msg", "secAt", area.chamados.length,
       (area.chamados.length ? area.chamados.map(chamadoItemHtml).join("") : `<p class="vazio">${t("semChamados")}</p>`) +
       `<button class="btn-novo-at" onclick="novoAtendimentoArea()">${ic("msg")}${t("novoChamadoArea")}</button>`);
+  }
 }
 
 function novoAtendimentoArea() {
@@ -2703,7 +2999,7 @@ function salvarSenha(ev) {
       if (r.login) return sair();
       if (r.codigo === "senhaErrada") return msg("senhaAtualErrada");
       if (!r.ok) return msg("erroConexao");
-      guardarSessao(r.token, sessao.nome);
+      guardarSessao(r.token, sessao.nome, sessao.id);
       abrirTrocaSenha(false);
       document.getElementById("areaConteudo").insertAdjacentHTML("afterbegin", `<div class="msg fade">${t("senhaTrocada")}</div>`);
     })
@@ -2892,7 +3188,10 @@ function enviarChamado(ev) {
       mostrarSucesso(r.protocolo);
     })
     .catch(err => {
-      document.getElementById("msgAbrir").innerHTML = `<div class="msg fade">${t("erroEnvio")}${detalheErro(err)}</div>`;
+      // mostra o motivo real embaixo da mensagem padrão (ajuda a descobrir o que falhou)
+      console.error("abrirChamado falhou:", err);
+      const motivo = err && err.message ? `<br><small style="opacity:.75">${esc(err.message)}</small>` : "";
+      document.getElementById("msgAbrir").innerHTML = `<div class="msg fade">${t("erroEnvio")}${motivo}</div>`;
     })
     .finally(() => {
       btn.disabled = false;
@@ -2985,9 +3284,9 @@ function consultarProtocolo(p) {
   consultarChamado();
 }
 
-function msgAt(chave, err) {
+function msgAt(chave) {
   renderAt = () => {
-    document.getElementById("resultadoAt").innerHTML = `<div class="msg fade">${t(chave)}${detalheErro(err)}</div>`;
+    document.getElementById("resultadoAt").innerHTML = `<div class="msg fade">${t(chave)}</div>`;
   };
   renderAt();
 }
@@ -3007,12 +3306,12 @@ function consultarChamado() {
 
   chamarApi({ acao: "consultarChamado", protocolo }, API_ATENDIMENTO_URL)
     .then(r => {
-      if (!r.ok) return msgAt("erroConexao", new Error(r.erro));
+      if (!r.ok) return msgAt("erroConexao");
       if (!r.chamado) return msgAt("protocoloNaoEncontrado");
       renderAt = () => desenharChamado(r.chamado);
       renderAt();
     })
-    .catch(err => msgAt("erroConexao", err))
+    .catch(() => msgAt("erroConexao"))
     .finally(() => {
       btn.disabled = false;
       btn.innerHTML = t("consultar");
