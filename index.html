@@ -1563,6 +1563,12 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
             <div class="com-ic"><i data-ic="user"></i><input type="text" id="fNome" autocomplete="name" maxlength="120"></div>
           </div>
 
+          <div class="campo hidden" id="c-idfunc">
+            <label for="fIdFunc" data-t="lIdFunc"></label>
+            <div class="com-ic"><i data-ic="badge"></i><input type="text" id="fIdFunc" inputmode="numeric" maxlength="12" oninput="soNumeros(this)"></div>
+            <div class="dica" data-t="dIdFunc"></div>
+          </div>
+
           <div class="campo" id="c-roteiro">
             <label for="fRoteiro" data-t="lRoteiro"></label>
             <div class="com-ic"><i data-ic="bus"></i><input type="text" id="fRoteiro" maxlength="120"></div>
@@ -1723,7 +1729,7 @@ function fecharAbertura(naHora){
 /* Planilha de passageiros: roteiros diários e horas extras */
 const API_URL = "https://script.google.com/macros/s/AKfycbxlaICeFIas-kUecB4SCtBIadZwIXfTTrX65xjXmRq2gG3WS2ug_8-p09DvBBFKOial/exec";
 /* Planilha de atendimento: abrir e consultar chamados */
-const API_ATENDIMENTO_URL = "https://script.google.com/macros/s/AKfycbzXrqqCtlsMJ2SkMxX4_Fj1-sHmgvC6obccPn_XthyhMTawjRWFYbnOuWayxOm6D7Ri/exec";
+const API_ATENDIMENTO_URL = "https://script.google.com/macros/s/AKfycbx5pL45nxusVk60sCW3Ak_LM_LPkHDUztcfWIQaz7Kb-8LfFYNhPTPsxDvB8JOO_-Ut/exec";
 
 /* Opções de "Qual é a sua solicitação?".
    "valor" é exatamente o texto que vai para a planilha (igual ao Google Forms).
@@ -1991,6 +1997,8 @@ const TEXTOS = {
     descAcesso: "Tentei acessar o portal com o ID {id}, mas ele já aparece como cadastrado (ou esqueci a senha). Peço que confiram meus dados e liberem o acesso.",
     descIdNaoEncontrado: "Meu ID {id} não foi encontrado no portal. Peço que cadastrem o meu ID para eu criar minha senha.",
     descNaoTransportado: "Meu ID {id} não aparece na lista de passageiros do portal. Uso o transporte e peço que confiram meu cadastro e roteiro.",
+    lIdFunc: "ID do funcionário (Global ID)",
+    dIdFunc: "Obrigatório para acesso ao portal. É o número do seu crachá na BYD.",
     descSemRoteiro: "Entrei no portal com o ID {id}, mas meu roteiro não aparece. Peço que confiram."
   },
   en: {
@@ -2183,7 +2191,9 @@ const TEXTOS = {
     opProt: "Protocols",
     opProtN: "{n} request(s) · {a} open",
     opProtVazio: "No support requests yet",
-    voltarMenu: "Back"
+    voltarMenu: "Back",
+    lIdFunc: "Employee ID (Global ID)",
+    dIdFunc: "Required for portal access. It is the number on your BYD badge."
   },
   zh: {
     htmlLang: "zh-CN",
@@ -2375,7 +2385,9 @@ const TEXTOS = {
     opProt: "服务请求",
     opProtN: "{n} 个请求 · {a} 个处理中",
     opProtVazio: "还没有服务请求",
-    voltarMenu: "返回"
+    voltarMenu: "返回",
+    lIdFunc: "员工工号（Global ID）",
+    dIdFunc: "门户访问必填。即您 BYD 工牌上的号码。"
   }
 };
 
@@ -2817,6 +2829,7 @@ function entrou(r) {
 function ajudaAcesso() {
   const desc = { idNaoEncontrado: "descIdNaoEncontrado", naoTransportado: "descNaoTransportado" }[ent.msg] || "descAcesso";
   const id = ent.id || document.getElementById("entId").value || document.getElementById("paId").value || "-";
+  if (/^\d{3,12}$/.test(id)) document.getElementById("fIdFunc").value = id;
   abrirAtendimentoCom("lock", "", t(desc, { id }), true);
 }
 
@@ -3049,6 +3062,7 @@ function renderResumo() {
     <div class="resumo-topo"><strong>${t("resumoTitulo")}</strong>
       <button type="button" onclick="irPasso(2)">${t("editar")}</button></div>
     ${linha("user", v("fNome"))}
+    ${pedeIdFunc() ? linha("badge", v("fIdFunc") ? "ID " + v("fIdFunc") : "") : ""}
     ${linha("bus", v("fRoteiro"))}
     ${linha("phone", v("fTelefone"))}
     ${linha("home", v("fEndereco"))}
@@ -3087,6 +3101,9 @@ function irPasso(n, rolar = true) {
   void sec.offsetWidth; // reinicia a animação
   sec.classList.add("entrar");
   renderEscolhido();
+  const campoId = document.getElementById("c-idfunc");
+  campoId.classList.toggle("hidden", !pedeIdFunc());
+  if (pedeIdFunc() && sessao && !document.getElementById("fIdFunc").value) document.getElementById("fIdFunc").value = sessao.id;
   if (n === 3) renderResumo();
   if (rolar) document.getElementById("formChamado").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -3107,10 +3124,16 @@ function marcarErros(ids, msgId) {
   return false;
 }
 
+/* motivo "Acesso ao portal": o ID do funcionário é obrigatório (vai no início da descrição) */
+function pedeIdFunc() {
+  return tipoSel > -1 && TIPOS_SOLICITACAO[tipoSel].icone === "lock";
+}
+
 function errosPasso2() {
   const v = id => document.getElementById(id).value.trim();
   const erros = [];
   if (v("fNome").split(/\s+/).length < 2) erros.push("c-nome");
+  if (pedeIdFunc() && v("fIdFunc").replace(/\D/g, "").length < 3) erros.push("c-idfunc");
   if (v("fTelefone").replace(/\D/g, "").length < 10) erros.push("c-telefone");
   if (v("fEndereco").length < 5) erros.push("c-endereco");
   if (v("fLocalizacao") && !/^https?:\/\//i.test(v("fLocalizacao"))) erros.push("c-localizacao");
@@ -3148,6 +3171,12 @@ function usarLocalizacao() {
   }, { enableHighAccuracy: true, timeout: 15000 });
 }
 
+function comIdFunc(desc) {
+  const id = document.getElementById("fIdFunc").value.replace(/\D/g, "");
+  if (!pedeIdFunc() || !id) return desc;
+  return new RegExp("\\bID\\s*" + id + "\\b").test(desc) ? desc : "ID " + id + " · " + desc;
+}
+
 function enviarChamado(ev) {
   ev.preventDefault();
   if (tipoSel < 0) return irPasso(1);
@@ -3162,7 +3191,7 @@ function enviarChamado(ev) {
     telefone: document.getElementById("fTelefone").value.trim(),
     endereco: document.getElementById("fEndereco").value.trim(),
     localizacao: document.getElementById("fLocalizacao").value.trim(),
-    descricao: document.getElementById("fDescricao").value.trim(),
+    descricao: comIdFunc(document.getElementById("fDescricao").value.trim()),
     site: document.getElementById("fSite").value
   };
 
