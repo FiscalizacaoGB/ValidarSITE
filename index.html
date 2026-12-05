@@ -1297,6 +1297,21 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
 }
 
 
+/* ---------- ONDE FICA O ID ---------- */
+.link-btn.ajuda-id { display: inline-flex; align-items: center; gap: 6px; width: auto; margin: 6px 0 4px; padding: 4px 0; font-size: 13.5px; text-align: left; }
+.link-btn.ajuda-id .ic { width: 16px; height: 16px; flex: 0 0 auto; margin: 0; }
+.modal-id { position: fixed; inset: 0; z-index: 9000; background: rgba(13,47,82,.55); display: flex; align-items: center; justify-content: center; padding: 16px; animation: fadeIn .2s ease; }
+.modal-id.hidden { display: none; }
+.modal-id-caixa { position: relative; background: #fff; border-radius: 20px; width: 100%; max-width: 520px; max-height: 92vh; overflow: auto; padding: 22px 20px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.modal-id-caixa h3 { margin: 0 34px 6px 0; color: var(--azul); font-size: 19px; }
+.modal-id-caixa p { margin: 0 0 12px; color: #4b5563; font-size: 14px; }
+.cracha-svg { display: block; width: 100%; height: auto; }
+.modal-id-fechar { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; padding: 0; border-radius: 50%; background: #eef2f6; color: #374151; display: flex; align-items: center; justify-content: center; }
+.modal-id-fechar .ic { margin: 0; width: 18px; height: 18px; }
+.modal-id-ok { margin-top: 14px; font-weight: bold; }
+body.modal-aberto { overflow: hidden; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
 /* ---------- LOGIN POR ID ---------- */
 .abas-ent { display: flex; gap: 6px; background: #eef2f6; border-radius: 14px; padding: 5px; margin: 6px 0 16px; }
 .abas-ent button {
@@ -1451,6 +1466,7 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
     <form id="ent-login" onsubmit="entrarComId(event)" novalidate>
       <label class="campo-rot" for="entId" data-t="lId"></label>
       <div class="com-ic"><i data-ic="badge"></i><input type="text" id="entId" inputmode="numeric" autocomplete="username" maxlength="12" oninput="soNumeros(this)"></div>
+      <button type="button" class="link-btn ajuda-id" onclick="abrirAjudaId()"><i data-ic="badge"></i><span data-t="ondeId"></span></button>
       <label class="campo-rot" for="entSenha" data-t="lSenha"></label>
       <div class="com-ic senha-campo"><i data-ic="key"></i><input type="password" id="entSenha" autocomplete="current-password" maxlength="100">
         <button type="button" class="olho" onclick="verSenha(this, 'entSenha')" aria-label="Mostrar senha"><i data-ic="eye"></i></button></div>
@@ -1463,6 +1479,7 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
       <div id="pa-id">
         <p class="intro" data-t="paIntro"></p>
         <div class="com-ic"><i data-ic="badge"></i><input type="text" id="paId" inputmode="numeric" maxlength="12" oninput="soNumeros(this)" onkeydown="if (event.key === 'Enter') consultarId()"></div>
+        <button type="button" class="link-btn ajuda-id" onclick="abrirAjudaId()"><i data-ic="badge"></i><span data-t="ondeId"></span></button>
         <button type="button" id="btnPaBuscar" onclick="consultarId()"><i data-ic="search"></i><span data-t="continuar"></span></button>
       </div>
 
@@ -1567,6 +1584,7 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
             <label for="fIdFunc" data-t="lIdFunc"></label>
             <div class="com-ic"><i data-ic="badge"></i><input type="text" id="fIdFunc" inputmode="numeric" maxlength="12" oninput="soNumeros(this)"></div>
             <div class="dica" data-t="dIdFunc"></div>
+            <button type="button" class="link-btn ajuda-id" onclick="abrirAjudaId()"><i data-ic="badge"></i><span data-t="ondeId"></span></button>
           </div>
 
           <div class="campo" id="c-roteiro">
@@ -1647,6 +1665,48 @@ button .ic:last-child:not(:first-child) { margin: 0 0 0 6px; }
 </div>
 
 <footer>Grupo Brasileiro · Cidade Sol</footer>
+
+<!-- ONDE FICA O ID GLOBAL (modelo de crachá, sem dados de ninguém) -->
+<div id="modalId" class="modal-id hidden" role="dialog" aria-modal="true" aria-labelledby="modalIdTit" onclick="if (event.target === this) fecharAjudaId()">
+  <div class="modal-id-caixa">
+    <button type="button" class="modal-id-fechar" onclick="fecharAjudaId()" aria-label="Fechar"><i data-ic="close"></i></button>
+    <h3 id="modalIdTit" data-t="ondeIdTit"></h3>
+    <p data-t="ondeIdTxt"></p>
+    <svg class="cracha-svg" xmlns="http://www.w3.org/2000/svg" viewBox="28 18 590 410" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Onde fica o ID no crachá">
+  <defs>
+    <filter id="crSombra" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0d2f52" flood-opacity=".18"/></filter>
+    <linearGradient id="crFoto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef5"/><stop offset="1" stop-color="#d5dfeb"/></linearGradient>
+  </defs>
+  <!-- crachá -->
+  <rect x="40" y="30" width="560" height="340" rx="22" fill="#fff" stroke="#d8e0ea" stroke-width="2" filter="url(#crSombra)"/>
+  <!-- marca -->
+  <ellipse cx="530" cy="78" rx="44" ry="22" fill="none" stroke="#d6262b" stroke-width="3"/>
+  <text x="530" y="86" text-anchor="middle" font-size="22" font-weight="bold" fill="#d6262b" letter-spacing="1">BYD</text>
+  <!-- foto (silhueta genérica) -->
+  <rect x="80" y="100" width="170" height="190" rx="10" fill="url(#crFoto)"/>
+  <circle cx="165" cy="170" r="36" fill="#a9b9cc"/>
+  <path d="M100 290c6-48 32-74 65-74s59 26 65 74z" fill="#a9b9cc"/>
+  <!-- dados (genéricos) -->
+  <rect x="290" y="130" width="220" height="22" rx="6" fill="#c9d3df"/>
+  <text x="290" y="125" font-size="12" fill="#94a3b8" letter-spacing="1">NOME</text>
+  <text x="290" y="226" font-size="22" fill="#374151">Centro Logístico</text>
+  <text x="290" y="256" font-size="22" fill="#374151">Divisão 11</text>
+  <text x="290" y="200" font-size="12" fill="#94a3b8" letter-spacing="1">SETOR</text>
+  <!-- rodapé -->
+  <text x="370" y="335" font-size="14" fill="#d6262b" letter-spacing="3">BUILD YOUR DREAMS</text>
+  <!-- ID em destaque -->
+  <rect x="62" y="304" width="214" height="50" rx="12" fill="#fff7e6" stroke="#e8a317" stroke-width="4"/>
+  <text x="80" y="338" font-size="24" fill="#1f2937">No.</text>
+  <text x="128" y="338" font-size="26" font-weight="bold" fill="#0d2f52" letter-spacing="1">1234567</text>
+  <!-- seta e etiqueta -->
+  <path d="M170 360 C170 392 200 402 236 402" fill="none" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/>
+  <path d="M228 392 L242 402 L228 412" fill="none" stroke="#e8a317" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="250" y="380" width="350" height="44" rx="22" fill="#0d2f52"/>
+  <text x="425" y="408" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff" data-t="idSeta"></text>
+</svg>
+    <button type="button" class="modal-id-ok" onclick="fecharAjudaId()" data-t="entendi"></button>
+  </div>
+</div>
 
 <!-- ABERTURA (depois do login / cadastro) -->
 <template id="modeloAbertura">
@@ -1788,6 +1848,7 @@ const ICONES = {
   send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   badge: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0"/><path d="M15 10h3"/><path d="M15 14h3"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
 };
@@ -1998,6 +2059,11 @@ const TEXTOS = {
     descIdNaoEncontrado: "Meu ID {id} não foi encontrado no portal. Peço que cadastrem o meu ID para eu criar minha senha.",
     descNaoTransportado: "Meu ID {id} não aparece na lista de passageiros do portal. Uso o transporte e peço que confiram meu cadastro e roteiro.",
     lIdFunc: "ID do funcionário (Global ID)",
+    ondeId: "Não sabe onde encontrar seu ID Global? Clique aqui",
+    ondeIdTit: "Onde encontrar seu ID Global",
+    ondeIdTxt: "O ID Global é o número que vem depois de <strong>No.</strong>, no canto de baixo do seu crachá da BYD. Digite só os números.",
+    idSeta: "Seu ID Global é este número",
+    entendi: "Entendi",
     dIdFunc: "Obrigatório para acesso ao portal. É o número do seu crachá na BYD.",
     descSemRoteiro: "Entrei no portal com o ID {id}, mas meu roteiro não aparece. Peço que confiram."
   },
@@ -2193,6 +2259,11 @@ const TEXTOS = {
     opProtVazio: "No support requests yet",
     voltarMenu: "Back",
     lIdFunc: "Employee ID (Global ID)",
+    ondeId: "Don't know where to find your Global ID? Click here",
+    ondeIdTit: "Where to find your Global ID",
+    ondeIdTxt: "Your Global ID is the number after <strong>No.</strong>, at the bottom of your BYD badge. Type only the numbers.",
+    idSeta: "Your Global ID is this number",
+    entendi: "Got it",
     dIdFunc: "Required for portal access. It is the number on your BYD badge."
   },
   zh: {
@@ -2387,6 +2458,11 @@ const TEXTOS = {
     opProtVazio: "还没有服务请求",
     voltarMenu: "返回",
     lIdFunc: "员工工号（Global ID）",
+    ondeId: "不知道在哪里找到您的 Global ID？点击这里",
+    ondeIdTit: "在哪里找到您的 Global ID",
+    ondeIdTxt: "Global ID 是您 BYD 工牌底部 <strong>No.</strong> 后面的号码。只需输入数字。",
+    idSeta: "这就是您的 Global ID",
+    entendi: "知道了",
     dIdFunc: "门户访问必填。即您 BYD 工牌上的号码。"
   }
 };
@@ -2631,6 +2707,20 @@ function iniciais(nome) {
   const p = String(nome || "").trim().split(/\s+/);
   return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
 }
+
+/* "Não sabe onde encontrar seu ID Global?" */
+function abrirAjudaId() {
+  const m = document.getElementById("modalId");
+  if (m.parentNode !== document.body) document.body.appendChild(m); // fica por cima de tudo
+  m.classList.remove("hidden");
+  document.body.classList.add("modal-aberto");
+  document.querySelector(".modal-id-ok").focus();
+}
+function fecharAjudaId() {
+  document.getElementById("modalId").classList.add("hidden");
+  document.body.classList.remove("modal-aberto");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") fecharAjudaId(); });
 
 function soNumeros(campo) {
   const v = campo.value.replace(/\D/g, "");
